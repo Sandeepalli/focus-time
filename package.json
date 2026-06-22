@@ -1,0 +1,15 @@
+{
+  "name": "focus-time",
+  "version": "1.0.0",
+  "description": "A small desktop app to track focused work time with a configurable countdown timer, 60-day history, and a permanent all-time total.",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "test": "node test/store.test.js"
+  },
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "electron": "^42.4.1"
+  }
+}

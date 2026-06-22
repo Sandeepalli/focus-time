@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self';" />
+    <title>Focus Time</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="app">
+      <h1 class="title">Focus Time</h1>
+
+      <section class="duration">
+        <label for="duration-input">Duration (minutes)</label>
+        <input
+          id="duration-input"
+          type="number"
+          min="1"
+          max="180"
+          step="1"
+          value="25"
+        />
+      </section>
+
+      <section class="timer">
+        <div id="countdown" class="countdown">25:00</div>
+        <div id="status" class="status">Ready</div>
+      </section>
+
+      <section class="controls">
+        <button id="start-btn" class="btn btn-start">Start</button>
+        <button id="stop-btn" class="btn btn-stop" disabled>Stop</button>
+      </section>
+
+      <section class="totals">
+        <div class="total">
+          <span class="total-label">Today</span>
+          <span id="today-total" class="total-value">0h 0m</span>
+        </div>
+        <div class="total">
+          <span class="total-label">All time</span>
+          <span id="alltime-total" class="total-value">0h 0m</span>
+        </div>
+      </section>
+    </main>
+
+    <script src="renderer.js"></script>
+  </body>
+</html>
