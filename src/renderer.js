@@ -39,6 +39,62 @@ function renderStats(stats) {
   allTimeTotalEl.textContent = formatTotal(stats.allTimeSeconds);
 }
 
+// --- session-complete alerts ---
+
+// Play a short two-tone chime generated with the Web Audio API, so no audio
+// asset is needed and nothing has to be bundled or fetched.
+function playChime() {
+  try {
+    const Ctx = window.AudioContext || window.webkitAudioContext;
+    if (!Ctx) return;
+    const ctx = new Ctx();
+    const now = ctx.currentTime;
+    const notes = [
+      { freq: 660, start: 0, dur: 0.18 },
+      { freq: 880, start: 0.2, dur: 0.28 },
+    ];
+    for (const note of notes) {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = 'sine';
+      osc.frequency.value = note.freq;
+      const t0 = now + note.start;
+      const t1 = t0 + note.dur;
+      // Quick attack, smooth decay so it sounds like a soft bell, not a click.
+      gain.gain.setValueAtTime(0.0001, t0);
+      gain.gain.exponentialRampToValueAtTime(0.3, t0 + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.0001, t1);
+      osc.connect(gain).connect(ctx.destination);
+      osc.start(t0);
+      osc.stop(t1);
+    }
+    // Release the context shortly after the last note finishes.
+    setTimeout(() => ctx.close().catch(() => {}), 800);
+  } catch (err) {
+    /* audio unavailable — fail silently */
+  }
+}
+
+// Show a desktop notification popup. Requests permission on first use.
+function notifyDone(minutes) {
+  try {
+    if (typeof Notification === 'undefined') return;
+    const show = () =>
+      new Notification('Focus Time', {
+        body: `Your ${minutes}-minute focus session is complete.`,
+      });
+    if (Notification.permission === 'granted') {
+      show();
+    } else if (Notification.permission !== 'denied') {
+      Notification.requestPermission().then((perm) => {
+        if (perm === 'granted') show();
+      });
+    }
+  } catch (err) {
+    /* notifications unavailable — fail silently */
+  }
+}
+
 // --- timer lifecycle ---
 
 function elapsedSeconds() {
@@ -100,6 +156,8 @@ async function finish(seconds, completed) {
 }
 
 function complete() {
+  playChime();
+  notifyDone(Math.round(targetSeconds / 60));
   finish(targetSeconds, true);
 }
 

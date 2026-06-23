@@ -10,6 +10,9 @@ history for the last 60 days plus a permanent all-time total.
 - **Configurable countdown** — set any duration (default 25 minutes).
 - **Start / Stop** — Stop logs the time focused so far; finishing the countdown
   logs the full session.
+- **Done alert** — when the countdown completes, a chime plays and a desktop
+  notification pops up. (The chime is generated in-app, so there's no audio file
+  to bundle.)
 - **Today's total** and **all-time total**, shown at a glance.
 - **60-day history** of per-day totals. Older days are pruned automatically, but
   the all-time total is permanent and never affected by pruning.
